@@ -56,3 +56,11 @@ The new progress tab is available only to the Admin and the two specifically aut
 Backend v3.2.0 deployed as GAS Version17 on 20 November 2026. Expanded own-team editing access was confirmed by the owner. Frontend released through PR #1; existing URL and accounts retained.
 
 Validation: `node progress.test.mjs`, `node report.test.mjs`, `node presence.test.mjs`, `node transport.test.mjs`. Private backend access tests and regression suite are maintained outside this public repository.
+
+
+## v3.3.0 — individual grade adjustment
+Final individual KPI grades are now `min(5, originalGrade + 1)` after the existing raw-score/5 ×100 conversion and before applying KPI weights. Original percentage bands, raw input rubrics and assigned Sponsor scores are unchanged. Missing and non-applicable KPIs are never awarded a grade.
+
+The shared scoring function is used by the API, browser previews and exports, including existing 2026 submissions. Team-head bands remain unchanged and consume the adjusted member grades once. Final-grade legends reflect the adjusted bands. Admin band inputs are labeled as original bands before adjustment.
+
+Private GAS Version18 deployed 28 November 2026. Stored 2026 derived results were refreshed from existing answers without unlocking or resubmitting assessments. Re-export old report files to obtain the adjusted grades. Validation: `node grade.test.mjs`, report/presence/progress/transport tests; private security31 and regression72 checks.
