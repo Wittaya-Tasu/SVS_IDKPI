@@ -20,7 +20,7 @@ style=re.sub(r'url\([\"\']?data:font/woff2;base64,([A-Za-z0-9+/=]+)[\"\']?\)',fo
 style+='\n.report-card tr.not-applicable>td,.report-card tbody.not-applicable>tr>*{background:#f4f5f6!important;color:#8a9498!important}\n'
 style+='\n'+(out/'header.css').read_text()+'\n'
 (out/'styles.css').write_text(style+'\n.connection-help{margin-top:18px;text-align:center}.connection-help button{background:transparent;color:#496c60;font-size:13px;text-decoration:underline}.connection-help p{font-size:12px;color:#657a75;line-height:1.5}\n')
-html=re.sub(r'<style>.*?</style>','<link rel="stylesheet" href="styles.css?v=3.3.0">',html,flags=re.S)
+html=re.sub(r'<style>.*?</style>','<link rel="stylesheet" href="styles.css?v=3.3.1">',html,flags=re.S)
 script=re.search(r'<script>(.*?)</script>',html,re.S).group(1)
 logo=re.search(r'const SVS_LOGO="data:image/png;base64,([^"]+)";',script)
 (out/'svs-logo.png').write_bytes(base64.b64decode(logo.group(1)))
@@ -54,7 +54,7 @@ script+='\n'+(out/'progress_client.js').read_text()+'\n'
 for variable in ['bands','b']:
  old_limits="[`< ${"+variable+"[0]}%`,`${"+variable+"[0]}–< ${"+variable+"[1]}%`,`${"+variable+"[1]}–< ${"+variable+"[2]}%`,`${"+variable+"[2]}–< ${"+variable+"[3]}%`,`≥ ${"+variable+"[3]}%`]"
  # Only overview, ratingLegend, exportTable use this exact expression; head-scale expression belongs to a separate function and remains intact.
- if variable=='bands':script=script.replace(old_limits,'adjustedGradeLimits(bands)')
+ if variable=='bands':pass # Keep the original overview and overview-export table labels.
  else:
   a=script.index('function ratingLegend()');b=script.index('function upper(',a)
   script=script[:a]+script[a:b].replace(old_limits,'adjustedGradeLimits(b)')+script[b:]
@@ -69,8 +69,8 @@ script=script.replace("adminField('เกรด '+g+' เริ่มที่ (
 html=re.sub(r'<header>.*?</header>',(out/'header.html').read_text().strip(),html,count=1,flags=re.S)
 assert 'google.script' not in script
 (out/'app.js').write_text(script)
-html=re.sub(r'<script>.*?</script>','<script src="transport.js?v=3.3.0" defer></script><script src="app.js" defer></script>',html,flags=re.S)
-html=html.replace('src="app.js"','src="app.js?v=3.3.0"')
+html=re.sub(r'<script>.*?</script>','<script src="transport.js?v=3.3.1" defer></script><script src="app.js" defer></script>',html,flags=re.S)
+html=html.replace('src="app.js"','src="app.js?v=3.3.1"')
 html=html.replace('<head>','<head><title>SVS Individual KPI</title><meta name="referrer" content="no-referrer">',1)
 (out/'index.html').write_text(html)
 (out/'.nojekyll').write_text('')
